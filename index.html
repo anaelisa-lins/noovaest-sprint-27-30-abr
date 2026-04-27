@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0a0a0a" />
+<title>Sprint 27–30 Abr · NOOVAEST</title>
+<meta name="description" content="Sprint executivo de 4 dias úteis cobrindo Smart Leilões e Guaraci Nakamura. Time Marketing e Time Comercial alinhados." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          base: '#0a0a0a',
+          surface: '#121212',
+          elevated: '#171717',
+          border: '#262626',
+          'border-soft': '#1f1f1f',
+          'text-primary': '#fafafa',
+          'text-secondary': '#a1a1aa',
+          'text-muted': '#71717a',
+          accent: '#22c55e',
+          'accent-bright': '#00ff88',
+          warm: '#fbbf24',
+          hot: '#ef4444',
+          info: '#60a5fa',
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+          serif: ['Instrument Serif', 'serif'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  :root {
+    --grid-line: rgba(255,255,255,0.04);
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    background: #0a0a0a;
+    color: #fafafa;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background-image:
+      radial-gradient(at 15% 0%, rgba(34, 197, 94, 0.06) 0px, transparent 50%),
+      radial-gradient(at 85% 50%, rgba(96, 165, 250, 0.04) 0px, transparent 50%),
+      linear-gradient(to bottom, #0a0a0a, #050505);
+    background-attachment: fixed;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .glass {
+    background: linear-gradient(135deg, rgba(255,255,255,0.025), rgba(255,255,255,0.005));
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .glass:hover {
+    border-color: rgba(255,255,255,0.10);
+    background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+  }
+
+  .accent-glow {
+    box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.20), 0 8px 32px -8px rgba(34, 197, 94, 0.25);
+  }
+
+  .num-display {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+  }
+
+  .mono { font-family: 'JetBrains Mono', monospace; font-feature-settings: 'tnum'; }
+
+  .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    display: inline-block;
+  }
+
+  .nav-link {
+    position: relative;
+    color: #a1a1aa;
+    transition: color 200ms;
+  }
+  .nav-link:hover { color: #fafafa; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -6px;
+    width: 0; height: 1px;
+    background: #22c55e;
+    transition: width 200ms;
+  }
+  .nav-link:hover::after { width: 100%; }
+
+  /* Tabs */
+  .tab-btn {
+    transition: all 200ms;
+    border: 1px solid transparent;
+  }
+  .tab-btn:hover { color: #fafafa; }
+  .tab-btn.active {
+    background: rgba(34, 197, 94, 0.08);
+    border-color: rgba(34, 197, 94, 0.30);
+    color: #fafafa;
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 280ms ease-out; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Status pills */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    border: 1px solid;
+  }
+  .pill-hot { background: rgba(239, 68, 68, 0.10); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; }
+  .pill-warm { background: rgba(251, 191, 36, 0.08); border-color: rgba(251, 191, 36, 0.30); color: #fcd34d; }
+  .pill-cool { background: rgba(34, 197, 94, 0.08); border-color: rgba(34, 197, 94, 0.30); color: #86efac; }
+  .pill-blue { background: rgba(96, 165, 250, 0.08); border-color: rgba(96, 165, 250, 0.30); color: #93c5fd; }
+  .pill-neutral { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.10); color: #a1a1aa; }
+
+  /* Calendar day cards */
+  .day-card {
+    border: 1px solid #262626;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    transition: all 240ms ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .day-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    opacity: 0;
+    transition: opacity 240ms;
+  }
+  .day-card:hover { border-color: #404040; transform: translateY(-2px); }
+  .day-card:hover::before { opacity: 0.5; }
+  .day-card.day-hot { color: #ef4444; }
+  .day-card.day-warm { color: #fbbf24; }
+  .day-card.day-cool { color: #22c55e; }
+  .day-card.day-blue { color: #60a5fa; }
+
+  /* Task list */
+  .task-row {
+    border-bottom: 1px solid #1f1f1f;
+    transition: background 180ms;
+  }
+  .task-row:last-child { border-bottom: 0; }
+  .task-row:hover { background: rgba(255,255,255,0.015); }
+
+  /* Drive cards */
+  .drive-card {
+    border: 1px solid #262626;
+    transition: all 200ms;
+  }
+  .drive-card:hover {
+    border-color: rgba(34, 197, 94, 0.40);
+    background: rgba(34, 197, 94, 0.02);
+    transform: translateY(-1px);
+  }
+
+  /* Section headers */
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #71717a;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: #404040;
+  }
+
+  /* Selection color */
+  ::selection { background: #22c55e; color: #0a0a0a; }
+
+  /* Print */
+  @media print {
+    body { background: white; color: black; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- ============================================================
+     NAV
+============================================================ -->
+<nav class="no-print fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-base/70 border-b border-border-soft">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3 group">
+      <div class="w-7 h-7 rounded-md bg-gradient-to-br from-accent to-info flex items-center justify-center text-base font-bold text-xs">N</div>
+      <div class="flex items-baseline gap-2">
+        <span class="font-bold tracking-tight">NOOVAEST</span>
+        <span class="hidden md:inline text-xs text-text-muted mono">/ sprint-27-30-abr</span>
+      </div>
+    </a>
+    <div class="hidden lg:flex items-center gap-7 text-sm">
+      <a href="#diagnostico" class="nav-link">Diagnóstico</a>
+      <a href="#calendario" class="nav-link">Calendário</a>
+      <a href="#marketing" class="nav-link">Time MKT</a>
+      <a href="#comercial" class="nav-link">Time Comercial</a>
+      <a href="#riscos" class="nav-link">Riscos</a>
+      <a href="#reuniao" class="nav-link">Reunião Seg</a>
+      <a href="#drive" class="nav-link">Materiais</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="hidden md:inline text-xs mono text-text-muted">v1 · 26.04</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="top" class="relative pt-32 pb-24 overflow-hidden">
+  <div class="absolute inset-0 grid-bg opacity-40"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-base pointer-events-none"></div>
+
+  <div class="relative max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="flex items-center gap-3 mb-8">
+      <span class="dot bg-accent animate-pulse"></span>
+      <span class="mono text-xs text-text-secondary tracking-widest uppercase">Sprint Ativo · Semana 17/2026</span>
+    </div>
+
+    <h1 class="font-bold tracking-tight text-5xl md:text-7xl lg:text-8xl leading-[0.95] mb-8 max-w-5xl">
+      Quatro dias pra<br/>
+      <span class="font-serif italic font-light text-accent-bright">virar a chave.</span>
+    </h1>
+
+    <p class="text-lg md:text-xl text-text-secondary max-w-3xl leading-relaxed mb-12">
+      <strong class="text-text-primary">LIP no ar terça. Imersão Smart no ar quinta.</strong>
+      Time de marketing e comercial andando pelo mesmo norte. Cada hora parada custa ingresso —
+      e essa semana define se a meta de 3.000 da Imersão fica de pé.
+    </p>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 max-w-5xl">
+      <div class="glass rounded-xl p-5">
+        <div class="text-xs mono text-text-muted uppercase tracking-wider mb-2">Período</div>
+        <div class="text-xl font-semibold">27 — 30 abr</div>
+        <div class="text-xs text-text-muted mt-1">Sex 01/05 · feriado</div>
+      </div>
+      <div class="glass rounded-xl p-5">
+        <div class="text-xs mono text-text-muted uppercase tracking-wider mb-2">Dias úteis</div>
+        <div class="text-xl font-semibold">4 dias</div>
+        <div class="text-xs text-text-muted mt-1">Ritmo intenso</div>
+      </div>
+      <div class="glass rounded-xl p-5">
+        <div class="text-xs mono text-text-muted uppercase tracking-wider mb-2">Projetos</div>
+        <div class="text-xl font-semibold">Smart + GN</div>
+        <div class="text-xs text-text-muted mt-1">2 expertes · 1 ecossistema</div>
+      </div>
+      <div class="glass rounded-xl p-5">
+        <div class="text-xs mono text-text-muted uppercase tracking-wider mb-2">Times envolvidos</div>
+        <div class="text-xl font-semibold">2 squads</div>
+        <div class="text-xs text-text-muted mt-1">Marketing · Comercial</div>
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-wrap gap-3 text-sm">
+      <a href="#calendario" class="px-5 py-3 rounded-lg bg-accent-bright text-base font-semibold hover:bg-accent transition">Ver calendário do sprint →</a>
+      <a href="#reuniao" class="px-5 py-3 rounded-lg border border-border hover:border-text-muted transition">Pauta da reunião segunda</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DIAGNÓSTICO
+============================================================ -->
+<section id="diagnostico" class="py-24 border-t border-border-soft">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="mb-16 max-w-3xl">
+      <span class="section-eyebrow">01 · Diagnóstico</span>
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">O que está em jogo essa semana.</h2>
+      <p class="text-lg text-text-secondary leading-relaxed">
+        Seis frentes ativas, duas em zona vermelha. A regra do CMO Black Belt: começa pelo número, prioriza pelo deadline.
+        Tudo o mais é ruído.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <!-- Frente 1: LIP -->
+      <article class="glass rounded-2xl p-6 lg:p-8 accent-glow">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <div class="text-xs mono text-text-muted mb-2">FRENTE #1 · GUARACI</div>
+            <h3 class="text-2xl font-bold">LIP — Lançamento Pago Semanal</h3>
+          </div>
+          <span class="pill pill-hot">🔥 Kickoff</span>
+        </div>
+        <p class="text-text-secondary mb-5">
+          Inicia <strong class="text-hot">terça 28/04</strong>. Modelo LPSG aplicado ao produto Lucrando com Imóveis POP.
+          Segunda é dia de produção total: copy, página, criativos, mensageria e briefing comercial pro Pedro.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="pill pill-neutral">Deadline: 1 dia</span>
+          <span class="pill pill-neutral">MKT + Comercial</span>
+          <span class="pill pill-neutral">Líder: Pedro (vendas)</span>
+        </div>
+      </article>
+
+      <!-- Frente 2: Imersão Smart -->
+      <article class="glass rounded-2xl p-6 lg:p-8 accent-glow">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <div class="text-xs mono text-text-muted mb-2">FRENTE #2 · SMART</div>
+            <h3 class="text-2xl font-bold">Imersão Renda 10X</h3>
+          </div>
+          <span class="pill pill-hot">⚡ Crítico</span>
+        </div>
+        <p class="text-text-secondary mb-5">
+          Evento <strong>16-17/05</strong>. Hoje em <strong class="mono">500/3.000</strong> ingressos.
+          Estrutura ainda não feita — toda a engenharia de funil precisa nascer essa semana, pra subir tráfego quinta.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="pill pill-neutral">Deadline: ~3 semanas</span>
+          <span class="pill pill-neutral">Gap: 2.500 ingressos</span>
+          <span class="pill pill-neutral">CAC ref: R$49,60</span>
+        </div>
+      </article>
+
+      <!-- Frente 3: Hot Webinar GN -->
+      <article class="glass rounded-2xl p-6 lg:p-8">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <div class="text-xs mono text-text-muted mb-2">FRENTE #3 · GUARACI</div>
+            <h3 class="text-2xl font-bold">Hot Webinar Diário</h3>
+          </div>
+          <span class="pill pill-warm">🟡 Otimização</span>
+        </div>
+        <p class="text-text-secondary mb-5">
+          Funil perpétuo que sangra aplicações Arena POP todo dia. Otimizar página + criativos + configuração agora =
+          mais conversão sustentada nas próximas semanas. Thais converte na ponta.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="pill pill-neutral">Contínuo</span>
+          <span class="pill pill-neutral">Compound effect</span>
+          <span class="pill pill-neutral">3 testes A/B</span>
+        </div>
+      </article>
+
+      <!-- Frente 4: Arena POP Presencial -->
+      <article class="glass rounded-2xl p-6 lg:p-8">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <div class="text-xs mono text-text-muted mb-2">FRENTE #4 · GUARACI</div>
+            <h3 class="text-2xl font-bold">Imersão Arena POP Presencial</h3>
+          </div>
+          <span class="pill pill-warm">🟡 Externo</span>
+        </div>
+        <p class="text-text-secondary mb-5">
+          Lead time de fornecedores manda. Essa semana = disparar 3 cotações por categoria (kit boas-vindas, café, kit compra)
+          e construir página de aplicação. Estruturação completa só com data fechada.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="pill pill-neutral">Dispara e segue</span>
+          <span class="pill pill-neutral">3 fornecedores/categoria</span>
+          <span class="pill pill-neutral">Página aplicação</span>
+        </div>
+      </article>
+
+      <!-- Frente 5: Debriefing LIP Abril -->
+      <article class="glass rounded-2xl p-6 lg:p-8">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <div class="text-xs mono text-text-muted mb-2">FRENTE #5 · GUARACI</div>
+            <h3 class="text-2xl font-bold">Debriefing Lançamento Abril</h3>
+          </div>
+          <span class="pill pill-cool">🟢 Análise</span>
+        </div>
+        <p class="text-text-secondary mb-5">
+          Vira insumo direto pro LIP semanal que entra no ar terça. O que funcionou? Onde furou?
+          Sem essa análise, repete erro.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="pill pill-neutral">Segunda, 1 bloco</span>
+          <span class="pill pill-neutral">CEO faz</span>
+          <span class="pill pill-neutral">Input estratégico</span>
+        </div>
+      </article>
+
+      <!-- Frente 6: Backlog -->
+      <article class="glass rounded-2xl p-6 lg:p-8 opacity-70">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <div class="text-xs mono text-text-muted mb-2">BACKLOG · SMART</div>
+            <h3 class="text-2xl font-bold">Smart Low Ticket (3 produtos)</h3>
+          </div>
+          <span class="pill pill-cool">🟢 Próximo sprint</span>
+        </div>
+        <p class="text-text-secondary mb-5">
+          Tem prioridade estratégica mas zero deadline imediato. Tentar encaixar essa semana = diluir foco da Imersão.
+          Entra sprint 12-16/05.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="pill pill-neutral">Não essa semana</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     OS NÚMEROS QUE MANDAM
+============================================================ -->
+<section class="py-24 border-t border-border-soft bg-gradient-to-b from-base via-surface/40 to-base">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="mb-16 max-w-3xl">
+      <span class="section-eyebrow">02 · Aritmética da semana</span>
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">Os números mandam. <span class="font-serif italic text-accent-bright font-light">Tudo o mais negocia.</span></h2>
+      <p class="text-lg text-text-secondary leading-relaxed">
+        Referência LPSG_01/26 sustenta a modelagem. Se a meta cair de 3.000 pra 2.000 ingressos, recalibramos com dados — não com achismo.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-4 gap-4 mb-8">
+      <div class="glass rounded-2xl p-8">
+        <div class="text-xs mono text-text-muted uppercase tracking-widest mb-4">Gap Imersão</div>
+        <div class="num-display text-7xl text-text-primary mb-2">2.500</div>
+        <div class="text-sm text-text-secondary">ingressos pra fechar em 20 dias</div>
+        <div class="mt-4 pt-4 border-t border-border-soft">
+          <div class="flex justify-between text-xs">
+            <span class="text-text-muted">Hoje</span>
+            <span class="text-text-muted">Meta</span>
+          </div>
+          <div class="flex items-center gap-3 mt-2">
+            <span class="mono font-semibold">500</span>
+            <div class="flex-1 h-1 rounded-full bg-border overflow-hidden">
+              <div class="h-full bg-accent" style="width: 16.67%"></div>
+            </div>
+            <span class="mono font-semibold">3.000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-8">
+        <div class="text-xs mono text-text-muted uppercase tracking-widest mb-4">Investimento</div>
+        <div class="num-display text-7xl text-text-primary mb-2">R$124k</div>
+        <div class="text-sm text-text-secondary">tráfego captação até 15/05</div>
+        <div class="mt-4 pt-4 border-t border-border-soft text-xs text-text-muted">
+          Mantendo CAC ref: R$49,60 × 2.500
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-8">
+        <div class="text-xs mono text-text-muted uppercase tracking-widest mb-4">Potencial total</div>
+        <div class="num-display text-7xl text-accent-bright mb-2">R$558k</div>
+        <div class="text-sm text-text-secondary">faturamento Imersão (proj.)</div>
+        <div class="mt-4 pt-4 border-t border-border-soft text-xs text-text-muted">
+          3.000 ingressos × ROAS total 3,02
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-8">
+        <div class="text-xs mono text-text-muted uppercase tracking-widest mb-4">ROI esperado</div>
+        <div class="num-display text-7xl text-text-primary mb-2">3,02x</div>
+        <div class="text-sm text-text-secondary">ROAS total referência</div>
+        <div class="mt-4 pt-4 border-t border-border-soft text-xs text-text-muted">
+          ROAS captação: 1,25 · Conv. página: 5%
+        </div>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-8 border-l-2 border-l-accent">
+      <div class="flex items-start gap-4">
+        <div class="hidden md:block w-10 h-10 rounded-lg bg-accent/10 border border-accent/30 flex items-center justify-center shrink-0 mt-1">
+          <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-semibold text-lg mb-2">Decisão crítica que precisa SAIR da reunião de segunda</h3>
+          <p class="text-text-secondary leading-relaxed">
+            Orçamento total de tráfego liberado pra Imersão até 15/05 + ritmo de spend semanal.
+            Sem esse número, terça já entra com bloqueio: Tráfego não monta cenário, Designer não sabe quantos criativos preparar e o time comercial não sabe quanto fôlego tem na ponta.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CALENDÁRIO DO SPRINT
+============================================================ -->
+<section id="calendario" class="py-24 border-t border-border-soft">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="mb-16 max-w-3xl">
+      <span class="section-eyebrow">03 · Mapa dos 4 dias</span>
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">Quatro dias. <span class="font-serif italic text-info font-light">Quatro missões.</span></h2>
+      <p class="text-lg text-text-secondary leading-relaxed">
+        Cada dia tem um único <strong class="text-text-primary">não-negociável</strong>. Se ele cair, o dia falhou. Se ele virar, o sprint anda.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Segunda -->
+      <div class="day-card day-blue rounded-2xl p-6">
+        <div class="flex items-baseline justify-between mb-6">
+          <div>
+            <div class="text-xs mono text-text-muted uppercase tracking-widest">Segunda</div>
+            <div class="num-display text-5xl mt-1">27</div>
+          </div>
+          <span class="pill pill-blue">D-zero</span>
+        </div>
+        <h3 class="text-xl font-bold mb-3">Disparar tudo + virada LIP</h3>
+        <p class="text-sm text-text-secondary mb-5 leading-relaxed">
+          Reunião de alinhamento, briefings, orçamentos definidos. LIP precisa estar 100% pronto pra subir terça de manhã.
+        </p>
+        <div class="pt-5 border-t border-border-soft">
+          <div class="text-xs mono text-text-muted uppercase tracking-wider mb-2">Não-negociável</div>
+          <p class="text-sm font-medium">Sair com orçamento de tráfego aprovado e Launx briefada.</p>
+        </div>
+      </div>
+
+      <!-- Terça -->
+      <div class="day-card day-hot rounded-2xl p-6">
+        <div class="flex items-baseline justify-between mb-6">
+          <div>
+            <div class="text-xs mono text-text-muted uppercase tracking-widest">Terça</div>
+            <div class="num-display text-5xl mt-1">28</div>
+          </div>
+          <span class="pill pill-hot">🔥 Live</span>
+        </div>
+        <h3 class="text-xl font-bold mb-3">LIP no ar + esqueleto Imersão</h3>
+        <p class="text-sm text-text-secondary mb-5 leading-relaxed">
+          Página, mensageria e criativos LIP rodando até as 12h. Pedro inicia abordagem da lista quente. Imersão começa a tomar forma.
+        </p>
+        <div class="pt-5 border-t border-border-soft">
+          <div class="text-xs mono text-text-muted uppercase tracking-wider mb-2">Não-negociável</div>
+          <p class="text-sm font-medium">LIP rodando até as 12h. Cada hora parada = ingressos perdidos.</p>
+        </div>
+      </div>
+
+      <!-- Quarta -->
+      <div class="day-card day-warm rounded-2xl p-6">
+        <div class="flex items-baseline justify-between mb-6">
+          <div>
+            <div class="text-xs mono text-text-muted uppercase tracking-widest">Quarta</div>
+            <div class="num-display text-5xl mt-1">29</div>
+          </div>
+          <span class="pill pill-warm">Produção</span>
+        </div>
+        <h3 class="text-xl font-bold mb-3">Imersão ganha tração</h3>
+        <p class="text-sm text-text-secondary mb-5 leading-relaxed">
+          Guaraci grava 3-5 hooks de criativos vídeo. Designer fecha estáticos. Tráfego sobe testes A/B no Hot Webinar.
+        </p>
+        <div class="pt-5 border-t border-border-soft">
+          <div class="text-xs mono text-text-muted uppercase tracking-wider mb-2">Não-negociável</div>
+          <p class="text-sm font-medium">Guaraci gravou os criativos. Sem isso, quinta não tem o que subir.</p>
+        </div>
+      </div>
+
+      <!-- Quinta -->
+      <div class="day-card day-cool rounded-2xl p-6">
+        <div class="flex items-baseline justify-between mb-6">
+          <div>
+            <div class="text-xs mono text-text-muted uppercase tracking-widest">Quinta</div>
+            <div class="num-display text-5xl mt-1">30</div>
+          </div>
+          <span class="pill pill-cool">Lançar</span>
+        </div>
+        <h3 class="text-xl font-bold mb-3">Imersão no ar + handoff feriado</h3>
+        <p class="text-sm text-text-secondary mb-5 leading-relaxed">
+          Campanha Imersão Smart sobe antes das 18h. Página Arena POP presencial em produção. Plano de feriado fechado.
+        </p>
+        <div class="pt-5 border-t border-border-soft">
+          <div class="text-xs mono text-text-muted uppercase tracking-wider mb-2">Não-negociável</div>
+          <p class="text-sm font-medium">Imersão Smart rodando antes das 18h.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SPRINT MARKETING
+============================================================ -->
+<section id="marketing" class="py-24 border-t border-border-soft">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="mb-12 max-w-3xl">
+      <span class="section-eyebrow">04 · Time Marketing</span>
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">Quatro roles. <span class="font-serif italic text-accent-bright font-light">Um norte.</span></h2>
+      <p class="text-lg text-text-secondary leading-relaxed">
+        CEO faz copy e operações. Designer entrega páginas e estáticos. Editor entrega vídeo. Tráfego entrega campanhas.
+        Ninguém duplica esforço — cada um destrava o próximo.
+      </p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="mb-8 flex flex-wrap gap-2 border-b border-border-soft pb-4" data-tabs="mkt">
+      <button class="tab-btn active px-4 py-2 rounded-lg text-sm font-medium" data-tab="mkt-ceo">CEO · Copy + Ops</button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium" data-tab="mkt-designer">Designer</button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium" data-tab="mkt-editor">Editor</button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium" data-tab="mkt-trafego">Tráfego</button>
+    </div>
+
+    <!-- CEO -->
+    <div class="tab-content active" data-content="mkt-ceo">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Seg -->
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-info/5"><span class="text-xs mono text-info">SEG · 27</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Reunião com time MKT</div><div class="text-xs text-text-muted mt-1">Lacunas, capacidades, orçamentos</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Briefing LIP completo</div><div class="text-xs text-text-muted mt-1">Escopo · ângulo · oferta · CTA</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Copy página LIP</div><div class="text-xs text-text-muted mt-1">Headline + 1ª dobra + CTA</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Copy criativos LIP</div><div class="text-xs text-text-muted mt-1">3 ângulos × 2 formatos</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Mensageria LIP</div><div class="text-xs text-text-muted mt-1">Pós-inscrição + grupo</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Briefing Pedro</div><div class="text-xs text-text-muted mt-1">Script + lista + tom</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Disparar fornecedores Arena</div><div class="text-xs text-text-muted mt-1">Kit boas-vindas · café · kit compra</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Debriefing LIP abril</div><div class="text-xs text-text-muted mt-1">Wins · losses · números</div></div>
+          </div>
+        </div>
+        <!-- Ter -->
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-hot/5"><span class="text-xs mono text-hot">TER · 28 🔥</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Aprovação final LIP</div><div class="text-xs text-text-muted mt-1">Página · criativos · checkout · pixels</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Acompanhar primeiras horas LIP</div><div class="text-xs text-text-muted mt-1">Pulse 14h e 18h: CTR · CPC · conv.</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Briefing Pedro · Imersão base</div><div class="text-xs text-text-muted mt-1">Lista leads + script reativação</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Estrutura funil Imersão Smart</div><div class="text-xs text-text-muted mt-1">Mapa + headline aprovada</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Copy 1ª dobra Imersão</div><div class="text-xs text-text-muted mt-1">Headline + sub + CTA</div></div>
+          </div>
+        </div>
+        <!-- Qua -->
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-warm/5"><span class="text-xs mono text-warm">QUA · 29</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Direção gravação Guaraci</div><div class="text-xs text-text-muted mt-1">3-5 hooks · ref. Copy ADS DZA39</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Copy criativos Imersão</div><div class="text-xs text-text-muted mt-1">5 ângulos × 2 formatos</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Acompanhar 24h LIP</div><div class="text-xs text-text-muted mt-1">Manter ou iterar</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Análise orçamentos Arena</div><div class="text-xs text-text-muted mt-1">Comparativo fornecedores</div></div>
+          </div>
+        </div>
+        <!-- Qui -->
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-accent/5"><span class="text-xs mono text-accent">QUI · 30</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Aprovação final Imersão</div><div class="text-xs text-text-muted mt-1">Página · criativos · checkout · pixels</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Página Aplicação Arena POP</div><div class="text-xs text-text-muted mt-1">Wireframe + 1ª dobra</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Calendário lives Arena</div><div class="text-xs text-text-muted mt-1">Pauta com Guaraci · 05-09/05</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Decisão fornecedores Arena</div><div class="text-xs text-text-muted mt-1">Escolher e fechar</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Handoff pré-feriado</div><div class="text-xs text-text-muted mt-1">O que roda sozinho 01-04/05</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Designer -->
+    <div class="tab-content" data-content="mkt-designer">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-info/5"><span class="text-xs mono text-info">SEG · 27</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Página LIP em produção</div><div class="text-xs text-text-muted mt-1">A partir do template LPSG anterior</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Criativos estáticos LIP</div><div class="text-xs text-text-muted mt-1">3 ângulos × 2 formatos · feed + stories</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-hot/5"><span class="text-xs mono text-hot">TER · 28 🔥</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Subir página LIP no ar</div><div class="text-xs text-text-muted mt-1">Entrega final manhã</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Wireframe página Imersão</div><div class="text-xs text-text-muted mt-1">Estrutura + grids</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-warm/5"><span class="text-xs mono text-warm">QUA · 29</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Página Imersão · 2ª dobra+</div><div class="text-xs text-text-muted mt-1">Em revisão final</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Criativos estáticos Imersão</div><div class="text-xs text-text-muted mt-1">5 ângulos × 2 formatos</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-accent/5"><span class="text-xs mono text-accent">QUI · 30</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Subir página Imersão Smart</div><div class="text-xs text-text-muted mt-1">Entrega final manhã</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Página Aplicação Arena POP</div><div class="text-xs text-text-muted mt-1">Wireframe → produção</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Banco extra criativos LIP</div><div class="text-xs text-text-muted mt-1">3 variações pra semana 2</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Editor -->
+    <div class="tab-content" data-content="mkt-editor">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-info/5"><span class="text-xs mono text-info">SEG · 27</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Cortes vídeo curtos LIP</div><div class="text-xs text-text-muted mt-1">3-5 cortes · de Lives Smart e PPL Mapa da Virada</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-hot/5"><span class="text-xs mono text-hot">TER · 28 🔥</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Finalizar cortes LIP</div><div class="text-xs text-text-muted mt-1">Entrega manhã</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">1ª leva criativos vídeo Imersão</div><div class="text-xs text-text-muted mt-1">2-3 a partir de material existente</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-warm/5"><span class="text-xs mono text-warm">QUA · 29</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Editar criativos vídeo Imersão</div><div class="text-xs text-text-muted mt-1">Guaraci grava hoje · entrega quinta manhã</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Cortes adicionais LIP</div><div class="text-xs text-text-muted mt-1">2-3 reforço do ângulo vencedor</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-accent/5"><span class="text-xs mono text-accent">QUI · 30</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Entregar criativos vídeo Imersão</div><div class="text-xs text-text-muted mt-1">Manhã · pra Tráfego subir</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Banco cortes LIP semana 2</div><div class="text-xs text-text-muted mt-1">3 variações antecipadas</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tráfego -->
+    <div class="tab-content" data-content="mkt-trafego">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-info/5"><span class="text-xs mono text-info">SEG · 27</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Estrutura campanha LIP</div><div class="text-xs text-text-muted mt-1">Públicos · naming · UTMs (ref. DZA39)</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Cenário tráfego Imersão</div><div class="text-xs text-text-muted mt-1">Modelo: invest./dia × dias = 2.500</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-hot/5"><span class="text-xs mono text-hot">TER · 28 🔥</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Subir campanhas LIP · manhã</div><div class="text-xs text-text-muted mt-1">Até as 12h</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Monitor LIP dia 1</div><div class="text-xs text-text-muted mt-1">CPC · CPL · ajustes · report 18h</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Plano testes A/B Hot Webinar</div><div class="text-xs text-text-muted mt-1">3 testes priorizados</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-warm/5"><span class="text-xs mono text-warm">QUA · 29</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Otimização LIP dia 2</div><div class="text-xs text-text-muted mt-1">Pausar fraco · escalar vencedor</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Subir testes A/B Hot Webinar</div><div class="text-xs text-text-muted mt-1">Testes ativos</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Configurar Hot Webinar</div><div class="text-xs text-text-muted mt-1">Agendamento · e-mails · follow-up</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-accent/5"><span class="text-xs mono text-accent">QUI · 30</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Subir campanhas Imersão · manhã</div><div class="text-xs text-text-muted mt-1">Antes das 12h se possível</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Report semana</div><div class="text-xs text-text-muted mt-1">LIP d3 · Imersão d1 · Hot Webinar d2</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Plano monitor feriado</div><div class="text-xs text-text-muted mt-1">Alertas · thresholds · 01-04/05</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SPRINT COMERCIAL
+============================================================ -->
+<section id="comercial" class="py-24 border-t border-border-soft bg-gradient-to-b from-base via-surface/20 to-base">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="mb-12 max-w-3xl">
+      <span class="section-eyebrow">05 · Time Comercial</span>
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">Três líderes. <span class="font-serif italic text-info font-light">Três pontas de receita.</span></h2>
+      <p class="text-lg text-text-secondary leading-relaxed">
+        CEO lidera e ativa base de leads pra Imersão. Pedro vende ingressos LIP. Thais converte aplicações em Arena POP.
+        Sem cruzamento de função — cada um fecha sua parte do funil.
+      </p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="mb-8 flex flex-wrap gap-2 border-b border-border-soft pb-4" data-tabs="com">
+      <button class="tab-btn active px-4 py-2 rounded-lg text-sm font-medium" data-tab="com-ceo">CEO · Liderança + Reativação</button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium" data-tab="com-pedro">Pedro · Smart / Ingressos</button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium" data-tab="com-thais">Thais · GN / Arena POP</button>
+    </div>
+
+    <!-- CEO -->
+    <div class="tab-content active" data-content="com-ceo">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-info/5"><span class="text-xs mono text-info">SEG · 27</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Reunião com Pedro + Thais</div><div class="text-xs text-text-muted mt-1">Sprint comercial · metas semanais</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Definir metas semanais</div><div class="text-xs text-text-muted mt-1">Ingressos LIP · reuniões Arena · ingressos Imersão</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Puxar base segmentada</div><div class="text-xs text-text-muted mt-1">Leads DZA38 · DZA37 · lançamentos passados</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-hot/5"><span class="text-xs mono text-hot">TER · 28 🔥</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Pulse check Pedro · 14h</div><div class="text-xs text-text-muted mt-1">Conversas LIP · objeções · taxa fechamento</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Iniciar reativação Imersão</div><div class="text-xs text-text-muted mt-1">E-mail + WhatsApp pra base · script aprovado</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-warm/5"><span class="text-xs mono text-warm">QUA · 29</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Review com Pedro</div><div class="text-xs text-text-muted mt-1">Ajustar abordagem · script v2</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Review com Thais</div><div class="text-xs text-text-muted mt-1">Funil Arena · plano de recuperação</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Reativação Imersão · dia 2</div><div class="text-xs text-text-muted mt-1">Escalar canal/segmento que respondeu</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-accent/5"><span class="text-xs mono text-accent">QUI · 30</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Reunião comercial fim semana</div><div class="text-xs text-text-muted mt-1">Números · vitórias · ajustes próxima</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Plano comercial feriado</div><div class="text-xs text-text-muted mt-1">Atendimento mínimo? Pausa total?</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pedro -->
+    <div class="tab-content" data-content="com-pedro">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-info/5"><span class="text-xs mono text-info">SEG · 27</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Receber briefing LIP</div><div class="text-xs text-text-muted mt-1">Script · tom · objeções esperadas</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Lista de leads prioritários</div><div class="text-xs text-text-muted mt-1">Compradores recorrentes + leads quentes</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-hot/5"><span class="text-xs mono text-hot">TER · 28 🔥</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Iniciar vendas LIP</div><div class="text-xs text-text-muted mt-1">Abordar lista quente · registrar objeções</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Suporte reativação Imersão</div><div class="text-xs text-text-muted mt-1">Vender ingresso Imersão pra base ativada</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-warm/5"><span class="text-xs mono text-warm">QUA · 29</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Continuar LIP + Imersão</div><div class="text-xs text-text-muted mt-1">Aplicar ajustes do review</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Recuperar carrinhos abandonados LIP</div><div class="text-xs text-text-muted mt-1">Se aplicável · contato direto</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-accent/5"><span class="text-xs mono text-accent">QUI · 30</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Report semanal</div><div class="text-xs text-text-muted mt-1">Ingressos LIP · ingressos Imersão · conversão</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Pipeline segunda 05/05</div><div class="text-xs text-text-muted mt-1">Lista priorizada pra retomar</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thais -->
+    <div class="tab-content" data-content="com-thais">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-info/5"><span class="text-xs mono text-info">SEG · 27</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Status fila aplicações Arena</div><div class="text-xs text-text-muted mt-1">Quantas · idade · prioridade</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Agenda da semana</div><div class="text-xs text-text-muted mt-1">Reuniões marcadas · capacidade pra mais</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-hot/5"><span class="text-xs mono text-hot">TER · 28 🔥</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Reuniões Arena POP</div><div class="text-xs text-text-muted mt-1">Conversão high ticket</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Triagem novas aplicações</div><div class="text-xs text-text-muted mt-1">Hot Webinar do dia</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-warm/5"><span class="text-xs mono text-warm">QUA · 29</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Reuniões Arena</div><div class="text-xs text-text-muted mt-1">Ritmo da semana</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Recuperação aplicações antigas</div><div class="text-xs text-text-muted mt-1">Quem aplicou e não fechou último mês</div></div>
+          </div>
+        </div>
+        <div class="glass rounded-xl overflow-hidden">
+          <div class="px-5 py-3 border-b border-border-soft bg-accent/5"><span class="text-xs mono text-accent">QUI · 30</span></div>
+          <div class="divide-y divide-border-soft">
+            <div class="task-row p-4"><div class="text-sm font-medium">Report semanal</div><div class="text-xs text-text-muted mt-1">Reuniões · vendas · valor fechado</div></div>
+            <div class="task-row p-4"><div class="text-sm font-medium">Pipeline segunda 05/05</div><div class="text-xs text-text-muted mt-1">Aplicações priorizadas</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MÉTRICAS
+============================================================ -->
+<section class="py-24 border-t border-border-soft">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="mb-12 max-w-3xl">
+      <span class="section-eyebrow">06 · O que medir</span>
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">Métrica sem meta <span class="font-serif italic text-warm font-light">é só ruído.</span></h2>
+      <p class="text-lg text-text-secondary leading-relaxed">
+        O que não tem baseline definida fecha na reunião de segunda. Sem isso, não há como avaliar performance no fim da semana.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+      <div class="glass rounded-2xl overflow-hidden">
+        <div class="p-6 border-b border-border-soft flex items-center justify-between">
+          <h3 class="font-bold text-lg">Marketing</h3>
+          <span class="pill pill-cool">Owner: Tráfego + CEO</span>
+        </div>
+        <div class="divide-y divide-border-soft">
+          <div class="p-5 grid grid-cols-3 gap-4 items-center">
+            <div class="col-span-2"><div class="text-sm font-medium">Ingressos LIP semana 1</div><div class="text-xs text-text-muted mt-1">Ref. LPSG_01/26: 1.000 ingressos</div></div>
+            <div class="text-right"><span class="mono text-sm text-warm">Definir seg</span></div>
+          </div>
+          <div class="p-5 grid grid-cols-3 gap-4 items-center">
+            <div class="col-span-2"><div class="text-sm font-medium">CAC ingresso LIP</div><div class="text-xs text-text-muted mt-1">Manter abaixo da referência</div></div>
+            <div class="text-right"><span class="mono text-sm">&lt;R$49,60</span></div>
+          </div>
+          <div class="p-5 grid grid-cols-3 gap-4 items-center">
+            <div class="col-span-2"><div class="text-sm font-medium">Ingressos Imersão Smart</div><div class="text-xs text-text-muted mt-1">Baseline: 500 atual</div></div>
+            <div class="text-right"><span class="mono text-sm text-accent-bright">+500 (1.000 total)</span></div>
+          </div>
+          <div class="p-5 grid grid-cols-3 gap-4 items-center">
+            <div class="col-span-2"><div class="text-sm font-medium">CAC ingresso Imersão</div><div class="text-xs text-text-muted mt-1">Mesma referência LPSG</div></div>
+            <div class="text-right"><span class="mono text-sm">&lt;R$49,60</span></div>
+          </div>
+          <div class="p-5 grid grid-cols-3 gap-4 items-center">
+            <div class="col-span-2"><div class="text-sm font-medium">Aplicações Hot Webinar GN/dia</div><div class="text-xs text-text-muted mt-1">Baseline a fechar</div></div>
+            <div class="text-right"><span class="mono text-sm text-warm">Definir seg</span></div>
+          </div>
+          <div class="p-5 grid grid-cols-3 gap-4 items-center">
+            <div class="col-span-2"><div class="text-sm font-medium">Criativos no ar</div><div class="text-xs text-text-muted mt-1">LIP: 3v + 3e · Imersão: 3v + 5e</div></div>
+            <div class="text-right"><span class="mono text-sm">14 peças</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl overflow-hidden">
+        <div class="p-6 border-b border-border-soft flex items-center justify-between">
+          <h3 class="font-bold text-lg">Comercial</h3>
+          <span class="pill pill-blue">Owner: CEO + Pedro + Thais</span>
+        </div>
+        <div class="divide-y divide-border-soft">
+          <div class="p-5 grid grid-cols-3 gap-4 items-center">
+            <div class="col-span-2"><div class="text-sm font-medium">Ingressos LIP via Pedro</div><div class="text-xs text-text-muted mt-1">Vendas diretas + recuperação</div></div>
+            <div class="text-right"><span class="mono text-sm text-warm">Definir seg</span></div>
+          </div>
+          <div class="p-5 grid grid-cols-3 gap-4 items-center">
+            <div class="col-span-2"><div class="text-sm font-medium">Ingressos Imersão via base</div><div class="text-xs text-text-muted mt-1">Reativação · Pedro + CEO</div></div>
+            <div class="text-right"><span class="mono text-sm text-warm">Definir seg</span></div>
+          </div>
+          <div class="p-5 grid grid-cols-3 gap-4 items-center">
+            <div class="col-span-2"><div class="text-sm font-medium">Reuniões Arena (Thais)</div><div class="text-xs text-text-muted mt-1">Realizadas na semana</div></div>
+            <div class="text-right"><span class="mono text-sm text-warm">Definir seg</span></div>
+          </div>
+          <div class="p-5 grid grid-cols-3 gap-4 items-center">
+            <div class="col-span-2"><div class="text-sm font-medium">Vendas Arena fechadas</div><div class="text-xs text-text-muted mt-1">High ticket R$21.970</div></div>
+            <div class="text-right"><span class="mono text-sm text-warm">Definir seg</span></div>
+          </div>
+          <div class="p-5 grid grid-cols-3 gap-4 items-center">
+            <div class="col-span-2"><div class="text-sm font-medium">Aplicações antigas recuperadas</div><div class="text-xs text-text-muted mt-1">Mapear/abordar último mês</div></div>
+            <div class="text-right"><span class="mono text-sm text-warm">Definir seg</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RISCOS
+============================================================ -->
+<section id="riscos" class="py-24 border-t border-border-soft">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="mb-12 max-w-3xl">
+      <span class="section-eyebrow">07 · Onde isso pode quebrar</span>
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">Cada risco tem <span class="font-serif italic text-hot font-light">um plano B já desenhado.</span></h2>
+      <p class="text-lg text-text-secondary leading-relaxed">
+        Black Belt não improvisa no susto — improvisa com plano. O que pode dar errado essa semana, e como reagimos.
+      </p>
+    </div>
+
+    <div class="space-y-3">
+      <div class="glass rounded-xl p-6">
+        <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+          <div class="md:w-2/5"><div class="text-sm font-semibold mb-1">LIP não pronto pra subir terça</div><div class="text-xs text-text-muted">Página, mensageria ou criativos atrasam</div></div>
+          <div class="flex gap-2 md:w-1/5"><span class="pill pill-warm">Prob: Média</span><span class="pill pill-hot">Imp: Alto</span></div>
+          <div class="md:flex-1 text-sm text-text-secondary"><strong class="text-text-primary">Plano B:</strong> subir página simplificada (1 dobra) + criativos do lançamento abril, iterar quarta.</div>
+        </div>
+      </div>
+      <div class="glass rounded-xl p-6">
+        <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+          <div class="md:w-2/5"><div class="text-sm font-semibold mb-1">Guaraci não grava criativos quarta</div><div class="text-xs text-text-muted">Agenda ou imprevisto</div></div>
+          <div class="flex gap-2 md:w-1/5"><span class="pill pill-warm">Prob: Média</span><span class="pill pill-hot">Imp: Alto</span></div>
+          <div class="md:flex-1 text-sm text-text-secondary"><strong class="text-text-primary">Plano B:</strong> cortes de Lives Smart e PPL Mapa da Virada — biblioteca extensa já existe.</div>
+        </div>
+      </div>
+      <div class="glass rounded-xl p-6">
+        <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+          <div class="md:w-2/5"><div class="text-sm font-semibold mb-1">Orçamento não fecha pra 3.000 ingressos</div><div class="text-xs text-text-muted">Decisão estratégica de capital</div></div>
+          <div class="flex gap-2 md:w-1/5"><span class="pill pill-warm">Prob: Média</span><span class="pill pill-hot">Imp: Alto</span></div>
+          <div class="md:flex-1 text-sm text-text-secondary"><strong class="text-text-primary">Plano B:</strong> recalibrar pra 2.000 + intensificar reativação base + lives consultivas (Campanhas Reengajamento 2026).</div>
+        </div>
+      </div>
+      <div class="glass rounded-xl p-6">
+        <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+          <div class="md:w-2/5"><div class="text-sm font-semibold mb-1">Pedro não dá conta LIP + Imersão</div><div class="text-xs text-text-muted">Split de atenção</div></div>
+          <div class="flex gap-2 md:w-1/5"><span class="pill pill-warm">Prob: Média</span><span class="pill pill-warm">Imp: Médio</span></div>
+          <div class="md:flex-1 text-sm text-text-secondary"><strong class="text-text-primary">Plano B:</strong> priorizar LIP (deadline imediato), Imersão fica com CEO + base orgânica primeiro.</div>
+        </div>
+      </div>
+      <div class="glass rounded-xl p-6">
+        <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+          <div class="md:w-2/5"><div class="text-sm font-semibold mb-1">Designer/Editor sobrecarregados</div><div class="text-xs text-text-muted">Volume de entrega excede capacidade</div></div>
+          <div class="flex gap-2 md:w-1/5"><span class="pill pill-hot">Prob: Alta</span><span class="pill pill-warm">Imp: Médio</span></div>
+          <div class="md:flex-1 text-sm text-text-secondary"><strong class="text-text-primary">Plano B:</strong> triagem CEO terça — terceirizar criativos pontuais, reusar mais material existente.</div>
+        </div>
+      </div>
+      <div class="glass rounded-xl p-6">
+        <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+          <div class="md:w-2/5"><div class="text-sm font-semibold mb-1">Fornecedores Arena POP não respondem</div><div class="text-xs text-text-muted">Lead time externo travado</div></div>
+          <div class="flex gap-2 md:w-1/5"><span class="pill pill-warm">Prob: Média</span><span class="pill pill-warm">Imp: Médio</span></div>
+          <div class="md:flex-1 text-sm text-text-secondary"><strong class="text-text-primary">Plano B:</strong> 3 fornecedores por categoria, não 1. Disparar segunda evita ficar dependendo de um único lead.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     REUNIÃO SEGUNDA
+============================================================ -->
+<section id="reuniao" class="py-24 border-t border-border-soft bg-gradient-to-b from-base via-surface/30 to-base">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="mb-12 max-w-3xl">
+      <span class="section-eyebrow">08 · Pauta · Reunião segunda 27/04</span>
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">10 decisões que <span class="font-serif italic text-accent-bright font-light">precisam sair</span> da sala.</h2>
+      <p class="text-lg text-text-secondary leading-relaxed">
+        Sai com tudo isso decidido = sprint anda sozinho. Sai sem = a semana vira gestão de incêndio, não execução.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="glass rounded-2xl p-6">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="w-8 h-8 rounded-lg bg-accent/10 border border-accent/30 flex items-center justify-center text-xs mono text-accent">MKT</span>
+          <h3 class="font-bold">Decisões com time de Marketing</h3>
+        </div>
+        <ol class="space-y-3 text-sm">
+          <li class="flex gap-3"><span class="mono text-text-muted shrink-0 w-5">01</span><span><strong class="text-text-primary">Orçamento tráfego LIP semana 1</strong> — quanto investir, qual ramp-up</span></li>
+          <li class="flex gap-3"><span class="mono text-text-muted shrink-0 w-5">02</span><span><strong class="text-text-primary">Orçamento tráfego Imersão até 15/05</strong> — total + ritmo diário</span></li>
+          <li class="flex gap-3"><span class="mono text-text-muted shrink-0 w-5">03</span><span><strong class="text-text-primary">Capacidade real Designer/Editor/Tráfego</strong> — alguém dividido com outra coisa?</span></li>
+          <li class="flex gap-3"><span class="mono text-text-muted shrink-0 w-5">04</span><span><strong class="text-text-primary">Calendário gravação Guaraci</strong> — quarta confirma horário?</span></li>
+          <li class="flex gap-3"><span class="mono text-text-muted shrink-0 w-5">05</span><span><strong class="text-text-primary">Meta Imersão confirmada (3.000) ou recalibrada (ex: 2.000)?</strong></span></li>
+          <li class="flex gap-3"><span class="mono text-text-muted shrink-0 w-5">06</span><span><strong class="text-text-primary">Confirmação estrutura LIP</strong> — usa template lançamento abril ou tem mudança?</span></li>
+          <li class="flex gap-3"><span class="mono text-text-muted shrink-0 w-5">07</span><span><strong class="text-text-primary">Plano de atendimento durante feriado</strong> — comercial trabalha 01-02/05 ou pausa?</span></li>
+        </ol>
+      </div>
+
+      <div class="glass rounded-2xl p-6">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="w-8 h-8 rounded-lg bg-info/10 border border-info/30 flex items-center justify-center text-xs mono text-info">COM</span>
+          <h3 class="font-bold">Decisões com time Comercial</h3>
+        </div>
+        <ol class="space-y-3 text-sm">
+          <li class="flex gap-3"><span class="mono text-text-muted shrink-0 w-5">08</span><span><strong class="text-text-primary">Metas semanais por líder</strong> — Pedro (ingressos LIP), Thais (reuniões + vendas Arena)</span></li>
+          <li class="flex gap-3"><span class="mono text-text-muted shrink-0 w-5">09</span><span><strong class="text-text-primary">Lista de leads quentes</strong> — base segmentada disponível pra Pedro?</span></li>
+          <li class="flex gap-3"><span class="mono text-text-muted shrink-0 w-5">10</span><span><strong class="text-text-primary">Recuperação aplicações antigas Arena</strong> — Thais executa essa semana ou só mapeia?</span></li>
+        </ol>
+
+        <div class="mt-6 pt-6 border-t border-border-soft">
+          <h4 class="text-xs mono uppercase tracking-widest text-text-muted mb-3">Inputs que devem chegar antes da reunião</h4>
+          <ul class="space-y-2 text-sm text-text-secondary">
+            <li class="flex gap-2"><span class="text-text-muted">·</span>Baseline atual Hot Webinar GN (leads/dia, CAC, % aplicação)</li>
+            <li class="flex gap-2"><span class="text-text-muted">·</span>Status fila aplicações Arena pendentes</li>
+            <li class="flex gap-2"><span class="text-text-muted">·</span>Última coorte LIP de abril — números fechados</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DRIVE & MATERIAIS
+============================================================ -->
+<section id="drive" class="py-24 border-t border-border-soft">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="mb-12 max-w-3xl">
+      <span class="section-eyebrow">09 · Materiais e atalhos</span>
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">Tudo onde <span class="font-serif italic text-info font-light">deveria estar.</span></h2>
+      <p class="text-lg text-text-secondary leading-relaxed">
+        Atalhos diretos pros materiais, planilhas e referências usados pelos times durante o sprint.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <a href="https://docs.google.com/spreadsheets/d/1nlDwRDS6euVIQc0hogKI5uDrAMZS-2aydDDPZWtvvVM" target="_blank" class="drive-card glass rounded-xl p-6 block">
+        <div class="flex items-center gap-3 mb-3"><span class="text-xs mono text-text-muted">SHEETS</span><span class="pill pill-cool">Tráfego</span></div>
+        <h3 class="font-semibold mb-2">Planilha LPSG · Dados</h3>
+        <p class="text-sm text-text-secondary">Métricas de funil de todos os lançamentos pagos semanais. Referência LPSG_01/26.</p>
+      </a>
+      <a href="https://docs.google.com/spreadsheets/d/16aMjDbswgGNWbUQy7rBFT5pncEuFqtX-8bif2Ra--o4" target="_blank" class="drive-card glass rounded-xl p-6 block">
+        <div class="flex items-center gap-3 mb-3"><span class="text-xs mono text-text-muted">SHEETS</span><span class="pill pill-blue">Comercial</span></div>
+        <h3 class="font-semibold mb-2">Base de Leads Captados</h3>
+        <p class="text-sm text-text-secondary">Pedro: usar pra puxar lista quente LIP. CEO: segmentar pra reativação Imersão.</p>
+      </a>
+      <a href="https://docs.google.com/document/d/1pjSl76e19HKMb7aShFnwSLCVZf4XGrBV7ekf-NvgAic" target="_blank" class="drive-card glass rounded-xl p-6 block">
+        <div class="flex items-center gap-3 mb-3"><span class="text-xs mono text-text-muted">DOC</span><span class="pill pill-cool">Tráfego</span></div>
+        <h3 class="font-semibold mb-2">Links Úteis DZA39</h3>
+        <p class="text-sm text-text-secondary">Padrão de UTMs e links rastreáveis. Replicar estrutura pra LIP e Imersão.</p>
+      </a>
+      <a href="https://docs.google.com/document/d/1G0j8AMGLCEhdHVQJSjrUDHWZ2wjM6Tcc_BqclNlI03c" target="_blank" class="drive-card glass rounded-xl p-6 block">
+        <div class="flex items-center gap-3 mb-3"><span class="text-xs mono text-text-muted">DOC</span><span class="pill pill-blue">Comercial</span></div>
+        <h3 class="font-semibold mb-2">Oferta Arena POP</h3>
+        <p class="text-sm text-text-secondary">Stack de valor completo. Thais usa em reuniões high ticket.</p>
+      </a>
+      <a href="https://docs.google.com/document/d/1qUlZGRvwkN7zVH4diHG3xqdO4jQ-zjon10qEGW424ZA" target="_blank" class="drive-card glass rounded-xl p-6 block">
+        <div class="flex items-center gap-3 mb-3"><span class="text-xs mono text-text-muted">DOC</span><span class="pill pill-cool">CEO</span></div>
+        <h3 class="font-semibold mb-2">Copies WhatsApp</h3>
+        <p class="text-sm text-text-secondary">Banco de mensagens aprovadas. Base pra mensageria LIP e reativação.</p>
+      </a>
+      <a href="https://docs.google.com/document/d/1RTARbmfn9cjzr02HlIbuRWIIT9U1eQ-pY_Es1aE12uk" target="_blank" class="drive-card glass rounded-xl p-6 block">
+        <div class="flex items-center gap-3 mb-3"><span class="text-xs mono text-text-muted">DOC</span><span class="pill pill-warm">Editor</span></div>
+        <h3 class="font-semibold mb-2">Lives Smart · Conteúdo</h3>
+        <p class="text-sm text-text-secondary">Fonte primária pra cortes vídeo. Plano B se Guaraci não gravar quarta.</p>
+      </a>
+    </div>
+
+    <div class="mt-12 glass rounded-2xl p-8">
+      <h3 class="font-bold text-lg mb-5 flex items-center gap-3"><span class="dot bg-accent-bright"></span>Notas Obsidian referenciadas</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-2 text-sm">
+        <div class="flex items-center gap-2 text-text-secondary"><span class="mono text-text-muted">›</span>Smart Leiloes MOC</div>
+        <div class="flex items-center gap-2 text-text-secondary"><span class="mono text-text-muted">›</span>Guaraci Nakamura MOC</div>
+        <div class="flex items-center gap-2 text-text-secondary"><span class="mono text-text-muted">›</span>Arena POP · Oferta Completa</div>
+        <div class="flex items-center gap-2 text-text-secondary"><span class="mono text-text-muted">›</span>Arena POP · Folheto de Vendas</div>
+        <div class="flex items-center gap-2 text-text-secondary"><span class="mono text-text-muted">›</span>LPSG Benchmarks e Estrutura</div>
+        <div class="flex items-center gap-2 text-text-secondary"><span class="mono text-text-muted">›</span>Campanhas Reengajamento 2026</div>
+        <div class="flex items-center gap-2 text-text-secondary"><span class="mono text-text-muted">›</span>Criativos Evento Pago · Biblioteca</div>
+        <div class="flex items-center gap-2 text-text-secondary"><span class="mono text-text-muted">›</span>Copy ADS DZA39</div>
+        <div class="flex items-center gap-2 text-text-secondary"><span class="mono text-text-muted">›</span>Fluxo Pos-Inscricao CPL000</div>
+        <div class="flex items-center gap-2 text-text-secondary"><span class="mono text-text-muted">›</span>Roteiro PPL Mapa da Virada</div>
+        <div class="flex items-center gap-2 text-text-secondary"><span class="mono text-text-muted">›</span>Lives Smart · Conteúdo Recorrente</div>
+        <div class="flex items-center gap-2 text-text-secondary"><span class="mono text-text-muted">›</span>SQUAD Lançamento · Sprint Mar 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="py-16 border-t border-border-soft">
+  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <div class="flex flex-col md:flex-row gap-8 md:items-center md:justify-between">
+      <div class="flex items-center gap-4">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-accent to-info flex items-center justify-center text-base font-bold">N</div>
+        <div>
+          <div class="font-bold text-lg">NOOVAEST</div>
+          <div class="text-sm text-text-muted">Consultoria de marketing e gestão de lançamentos</div>
+        </div>
+      </div>
+      <div class="text-sm text-text-muted">
+        <div class="mb-1">Sprint executivo · 27—30 abr 2026</div>
+        <div class="mono text-xs">Atualizado em 26.04.2026 · v1.0</div>
+      </div>
+    </div>
+    <div class="mt-12 pt-8 border-t border-border-soft text-xs text-text-muted text-center">
+      <span class="font-serif italic">"Sua mente é para ter ideias, não para guardar."</span> — David Allen
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JS · TABS
+============================================================ -->
+<script>
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const buttons = group.querySelectorAll('.tab-btn');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        // Same group only
+        const groupName = group.dataset.tabs;
+        const allButtons = document.querySelectorAll(`[data-tabs="${groupName}"] .tab-btn`);
+        const allContents = document.querySelectorAll(`[data-content^="${groupName}-"]`);
+        allButtons.forEach(b => b.classList.remove('active'));
+        allContents.forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelector(`[data-content="${target}"]`).classList.add('active');
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
